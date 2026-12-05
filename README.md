@@ -18,6 +18,8 @@ The mobile app is not an autonomous replacement for accountable people. It is a 
 
 This repository contains a first Expo/React Native product scaffold and prototype review surface. Authentication, API connectivity, secure storage, push notifications, deep links, offline reconciliation, device testing and App Store/Google Play release are not yet verified.
 
+The evidence-backed implementation and release gates are recorded in [`docs/MOBILE_IMPLEMENTATION_PLAN.md`](docs/MOBILE_IMPLEMENTATION_PLAN.md). This branch does not enable production connectivity or publish a store build.
+
 ## Build sequence
 
 1. Define the authenticated API contract with the CollabEngines web product.
