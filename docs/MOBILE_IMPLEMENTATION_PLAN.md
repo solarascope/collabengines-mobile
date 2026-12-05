@@ -22,7 +22,7 @@ Observed at commit `e0a50cbd3df638a7c44f6b892ebc701da197e431` on 2026-12-06:
 | Area | Evidence | Assessment |
 | --- | --- | --- |
 | UI | `App.tsx` contains one static screen and four informational cards. The `Pressable` at `App.tsx:30` has no handler. | Prototype only; no workflow is connected. |
-| Dependencies | `package.json` contains Expo, React, React Native, `expo-status-bar`, TypeScript and React types only. | No auth, navigation, secure storage, database, file, notification or test library is present. |
+| Dependencies | `package.json` contains Expo, React, React Native, `expo-status-bar`, TypeScript and React types only. Expo SDK 54's expected React Native patch is `0.81.5`; the scaffold originally pinned `0.81.4`, which this branch corrects and locks. | No auth, navigation, secure storage, database, file, notification or test library is present. |
 | Configuration | `app.json` sets the app name/slug, `collabengines` scheme, iOS bundle ID and Android package. | Basic identifiers exist; there is no EAS project, build profile, signing, notification, privacy or deep-link release configuration. |
 | Repository shape | The tracked tree contains only `App.tsx`, `README.md`, `app.json`, `package.json` and `tsconfig.json`. | There are no native `ios/` or `android/` projects, tests, CI workflow, API client or screen/navigation structure. |
 | Documentation | `README.md:19` explicitly says authentication, API connectivity, secure storage, push, deep links, offline reconciliation, device testing and store release are unverified. | The README correctly describes the current maturity. |
@@ -32,6 +32,7 @@ Verification performed on this branch:
 - `npm install --ignore-scripts --no-audit --no-fund` completed successfully;
 - `npm run typecheck` passed;
 - `npx expo config --type public` resolved SDK `54.0.0` and iOS/Android platforms;
+- `npx expo-doctor` reached `16/18` checks after the React Native patch alignment. The remaining two checks (Expo config schema and React Native Directory metadata) could not fetch remote metadata because `exp.host` returned `EAI_AGAIN`; they remain unverified, not failed by a local project error;
 - no device build, simulator run, TestFlight upload, Google Play upload or production API call was performed.
 
 ## Backend evidence and mobile implications
@@ -130,7 +131,8 @@ This branch contains:
 
 - this evidence-backed plan;
 - a `.gitignore` for generated Expo/dependency files and secrets;
-- a committed `package-lock.json` produced by the verified dependency install.
+- a committed `package-lock.json` produced by the verified dependency install;
+- the Expo SDK 54-compatible React Native patch alignment from `0.81.4` to `0.81.5`.
 
 It intentionally contains no runtime API wiring, credentials, native build,
 store metadata, production configuration or publication action. The next safe
