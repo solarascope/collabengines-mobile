@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "CollabEngines",
+    "slug": "collabengines-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "collabengines",
+    "ios": {
+      "bundleIdentifier": "com.collabengines.mobile"
+    },
+    "android": {
+      "package": "com.collabengines.mobile"
+    }
+  }
+}
